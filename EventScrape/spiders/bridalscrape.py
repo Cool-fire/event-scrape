@@ -7,9 +7,15 @@ import csv
 
 class BridalscrapeSpider(scrapy.Spider):
     name = 'bridalscrape'
+    start_urls = []
+
     def __init__(self, *args, **kwargs):
         self.profiles = []
         self.data = [['profile_pic_url','id','name','slug','contact_email','contact_name','email','city','other_cities','category_name','category_slug','phone_numbers','address','landmark']]
+
+    async def start(self):
+        for request in self.start_requests():
+            yield request
 
     
     #allowed_domains = ['https://www.wedmegood.com/vendors/all/bridal-makeup/?page=1']
@@ -79,7 +85,5 @@ class BridalscrapeSpider(scrapy.Spider):
             writer.writerows(data)
         csvFile.close()
         print(self.data)
-
-
 
 
